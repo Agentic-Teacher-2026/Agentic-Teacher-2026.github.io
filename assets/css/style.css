@@ -5096,7 +5096,7 @@ button {
 }
 
 .ablation-analysis-head {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .ablation-analysis-head .chart-eyebrow {
@@ -5240,8 +5240,31 @@ button {
   font-size: 13.5px;
 }
 
+.ablation-analysis-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.ablation-analysis-copy {
+  min-width: 0;
+}
+
+.ablation-analysis-copy .card-prose {
+  line-height: 1.64;
+}
+
+.ablation-analysis-copy .card-prose:first-child {
+  margin-top: 0;
+}
+
+.ablation-analysis-copy .card-prose + .card-prose {
+  margin-top: 12px;
+}
+
 .ablation-drift-fig {
-  margin-top: 10px;
+  margin-top: 0;
   padding: 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--rule);
@@ -5252,10 +5275,17 @@ button {
 .ablation-drift-fig img {
   display: block;
   width: 100%;
-  max-width: 780px;
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
   border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .ablation-analysis-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 @media (max-width: 720px) {

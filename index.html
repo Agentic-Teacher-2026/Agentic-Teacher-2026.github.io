@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=87" />
+  <link rel="stylesheet" href="assets/css/style.css?v=90" />
 </head>
 <body>
 
@@ -1337,12 +1337,19 @@
             <p class="chart-eyebrow">Analysis &middot; Effect of Action Noise</p>
             <h4 class="ablation-analysis-title">Wrist orientation drift from the initial pose during closed-loop rollouts</h4>
           </div>
-          <div class="ablation-drift-fig">
-            <img src="assets/images/fig6_wrist_drift.png?v=89" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
+          <div class="ablation-analysis-grid">
+            <div class="ablation-analysis-copy">
+              <p class="card-prose">
+                Whenever action noise is omitted from training, fine-tuned VLA success collapses to <strong>0.0%</strong>. This seems counterintuitive: why does adding random perturbations help the VLA learn better? Comparing policies trained on raw trajectories (<strong>red curve</strong>) versus noisy trajectories (<strong>blue curve</strong>) shows that raw code-policy demonstrations are simply <em>too</em> uniform.
+              </p>
+              <p class="card-prose">
+                In the left task (<em>LIBERO-Object task0</em>), raw demonstrations deviate by at most <strong>7.0&deg;</strong> from the initial wrist pose (<strong>red shaded region</strong>). Once small execution errors accumulate over tens of steps, the policy leaves this narrow boundary and drifts rapidly toward <strong>180&deg;</strong> (OOD), failing the task. Injecting small, continuous random perturbations expands training coverage to <strong>25.5&deg;</strong> (<strong>blue shaded region</strong>)&mdash;lifting standalone VLA success from <strong>0.0%</strong> to <strong>68.0%</strong> with this step alone.
+              </p>
+            </div>
+            <div class="ablation-drift-fig">
+              <img src="assets/images/fig6_wrist_drift.png?v=89" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
+            </div>
           </div>
-          <p class="card-prose">
-            Tracking wrist orientation from the initial pose during closed-loop rollouts on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> further illustrates the effect of action noise injection. Without action noise, the training data covers a very narrow range of wrist orientations, deviating by at most <strong>7.0&deg;</strong> on <em>LIBERO-Object task 0</em> and <strong>9.5&deg;</strong> on <em>LIBERO-10 task 8</em> (at most 9.5&deg; across both tasks). Once prediction errors push the policy beyond this boundary after 50 to 70 execution steps, it enters out-of-distribution (OOD) states where wrist orientation rapidly diverges and causes task failure. In contrast, injecting action noise expands the maximum orientation deviation in the training data to <strong>25.5&deg;</strong> (and <strong>14.0&deg;</strong> on <em>LIBERO-10 task 8</em>) and provides corrective demonstrations back toward the nominal trajectory, keeping the fine-tuned policy within the training distribution throughout execution.
-          </p>
         </div>
       </div>
     </div>
